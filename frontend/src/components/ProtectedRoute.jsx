@@ -10,8 +10,10 @@ export default function ProtectedRoute({ children, requiredRole }) {
     return <Navigate to="/" replace />;
   }
 
-  // Redirect non-agents away from agent-only routes
+  // Redirect users without the required role to their own home route
   if (requiredRole && role !== requiredRole) {
+    if (role === 'agent') return <Navigate to="/agent" replace />;
+    if (role === 'admin') return <Navigate to="/admin" replace />;
     return <Navigate to="/my-parcels" replace />;
   }
 

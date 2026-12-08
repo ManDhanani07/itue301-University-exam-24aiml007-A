@@ -7,8 +7,9 @@ import BookParcelPage from './pages/BookParcelPage';
 import LoginPage from './pages/LoginPage';
 import MyParcelsPage from './pages/MyParcelsPage';
 
-// Lazy-load AgentPanel so customer bundles do not download agent code upfront
+// Lazy-load AgentPanel and AdminPanel so customer bundles stay minimal
 const AgentPanel = lazy(() => import('./pages/AgentPanel'));
+const AdminPanel = lazy(() => import('./pages/AdminPanel'));
 
 export default function App() {
   return (
@@ -40,6 +41,16 @@ export default function App() {
                 <ProtectedRoute requiredRole="agent">
                   <Suspense fallback={<p className="status-message">Loading agent tools…</p>}>
                     <AgentPanel />
+                  </Suspense>
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/admin"
+              element={
+                <ProtectedRoute requiredRole="admin">
+                  <Suspense fallback={<p className="status-message">Loading admin tools…</p>}>
+                    <AdminPanel />
                   </Suspense>
                 </ProtectedRoute>
               }
